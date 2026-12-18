@@ -1,0 +1,69 @@
+# Query: getSymmetricTime
+# ContextLines: 1
+
+15 Ergebnisse - 4-Dateien
+
+src/app/models/trainrunsection.model.ts:
+  317        this.sourceSymmetry ||
+  318:       TrainrunsectionHelper.getSymmetricTime(this.sourceDeparture.time) === this.sourceArrival.time
+  319      );
+
+  324        this.targetSymmetry ||
+  325:       TrainrunsectionHelper.getSymmetricTime(this.targetDeparture.time) === this.targetArrival.time
+  326      );
+
+src/app/services/data/trainrun-section-times.service.ts:
+  243      if (this.symmetryStructure[keys.tailSymmetry]) {
+  244:       this.timeStructure[keys.tailArrivalTime] = TrainrunsectionHelper.getSymmetricTime(
+  245          this.timeStructure[keys.tailDepartureTime],
+
+  252        if (this.symmetryStructure[keys.headSymmetry]) {
+  253:         this.timeStructure[keys.headDepartureTime] = TrainrunsectionHelper.getSymmetricTime(
+  254            this.timeStructure[keys.headArrivalTime],
+
+  300      if (this.symmetryStructure[keys.tailSymmetry]) {
+  301:       this.timeStructure[keys.tailDepartureTime] = TrainrunsectionHelper.getSymmetricTime(
+  302          this.timeStructure[keys.tailArrivalTime],
+
+  309        if (this.symmetryStructure[keys.headSymmetry]) {
+  310:         this.timeStructure[keys.headArrivalTime] = TrainrunsectionHelper.getSymmetricTime(
+  311            this.timeStructure[keys.headDepartureTime],
+
+  485        if (this.symmetryStructure[keys.headSymmetry]) {
+  486:         this.timeStructure[keys.headDepartureTime] = TrainrunsectionHelper.getSymmetricTime(
+  487            this.timeStructure[keys.headArrivalTime],
+
+  506        if (this.symmetryStructure[keys.tailSymmetry]) {
+  507:         this.timeStructure[keys.tailArrivalTime] = TrainrunsectionHelper.getSymmetricTime(
+  508            this.timeStructure[keys.tailDepartureTime],
+
+src/app/services/data/trainrunsection.service.ts:
+   86      const fromArrivalTime = MathUtils.round(
+   87:       TrainrunsectionHelper.getSymmetricTime(fromDepartureTime),
+   88        precision,
+
+   94      const toDepartureTime = MathUtils.round(
+   95:       TrainrunsectionHelper.getSymmetricTime(toArrivalTime),
+   96        precision,
+
+  207        const targetDepartureTime = MathUtils.round(
+  208:         TrainrunsectionHelper.getSymmetricTime(targetArrivalTime),
+  209          TrainrunSectionService.TIME_PRECISION,
+
+  472        newTailArrival = MathUtils.round(
+  473:         TrainrunsectionHelper.getSymmetricTime(newTailDeparture),
+  474          TrainrunSectionService.TIME_PRECISION,
+
+  480          const newHeadArrival = MathUtils.mod60(newTailDeparture + section.getTravelTime());
+  481:         newHeadDeparture = TrainrunsectionHelper.getSymmetricTime(newHeadArrival);
+  482        } else {
+
+  507          newHeadDeparture = MathUtils.round(
+  508:           TrainrunsectionHelper.getSymmetricTime(newHeadArrival),
+  509            TrainrunSectionService.TIME_PRECISION,
+
+src/app/services/util/trainrunsection.helper.ts:
+  35  
+  36:   static getSymmetricTime(time: number) {
+  37          return (116 - time) % 60;
+
