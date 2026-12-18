@@ -768,7 +768,7 @@ export class TrainrunSectionsView {
     editorView: EditorView,
   ) {
     switch (textElement) {
-           case TrainrunSectionText.SourceDeparture:
+      case TrainrunSectionText.SourceDeparture:
       case TrainrunSectionText.SourceArrival:
       case TrainrunSectionText.TargetDeparture:
       case TrainrunSectionText.TargetArrival: {
@@ -780,20 +780,12 @@ export class TrainrunSectionsView {
           TrainrunSectionsView.getTime(trainrunSection, textElement),
           editorView.getTimeDisplayPrecision(),
         );
+        if (val === undefined || val === null) {
+          return "";
+        }
         return val < 10 ? "0" + val : "" + val;
       }
 
-        return TrainrunSectionsView.formatTime(
-          TrainrunSectionsView.getTime(trainrunSection, textElement),
-          editorView.getTimeDisplayPrecision(),
-        );
-      }
-      case TrainrunSectionText.TrainrunSectionTravelTime:
-      case TrainrunSectionText.TrainrunSectionBackwardTravelTime: {
-        const data = TrainrunSectionsView.getFormattedDisplayText(trainrunSection, textElement);
-        if (data !== undefined) {
-          return data;
-        }
         return TrainrunSectionsView.extractTravelTime(
           trainrunSection,
           editorView,
