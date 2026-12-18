@@ -1,69 +1,42 @@
-# Query: getSymmetricTime
+# Query: 60 - 
 # ContextLines: 1
 
-15 Ergebnisse - 4-Dateien
+8 Ergebnisse - 5-Dateien
 
-src/app/models/trainrunsection.model.ts:
-  317        this.sourceSymmetry ||
-  318:       TrainrunsectionHelper.getSymmetricTime(this.sourceDeparture.time) === this.sourceArrival.time
-  319      );
+src/app/data-structures/business.data.structures.ts:
+  112   * timetable is satisfied. Thus, if source departure time gets changed to 6, the source arrival time
+  113:  * gets recalculated 60 - 6 = 54.
+  114   */
 
-  324        this.targetSymmetry ||
-  325:       TrainrunsectionHelper.getSymmetricTime(this.targetDeparture.time) === this.targetArrival.time
-  326      );
+src/app/services/data/trainrun.service.ts:
+   234                      ts.getId(),
+          (116 - sourceDeparture) % 60,
+          sourceDeparture,
+          targetArrival,
+          (116 - targetArrival) % 60,
+          ts.getTravelTime(),
 
-src/app/services/data/trainrun-section-times.service.ts:
-  243      if (this.symmetryStructure[keys.tailSymmetry]) {
-  244:       this.timeStructure[keys.tailArrivalTime] = TrainrunsectionHelper.getSymmetricTime(
-  245          this.timeStructure[keys.tailDepartureTime],
 
-  252        if (this.symmetryStructure[keys.headSymmetry]) {
-  253:         this.timeStructure[keys.headDepartureTime] = TrainrunsectionHelper.getSymmetricTime(
-  254            this.timeStructure[keys.headArrivalTime],
+  1004          arrivalTime < oppositeNodeDepartureTime
+  1005:           ? arrivalTime + 60 - oppositeNodeDepartureTime
+  1006            : arrivalTime - oppositeNodeDepartureTime;
 
-  300      if (this.symmetryStructure[keys.tailSymmetry]) {
-  301:       this.timeStructure[keys.tailDepartureTime] = TrainrunsectionHelper.getSymmetricTime(
-  302          this.timeStructure[keys.tailArrivalTime],
-
-  309        if (this.symmetryStructure[keys.headSymmetry]) {
-  310:         this.timeStructure[keys.headArrivalTime] = TrainrunsectionHelper.getSymmetricTime(
-  311            this.timeStructure[keys.headDepartureTime],
-
-  485        if (this.symmetryStructure[keys.headSymmetry]) {
-  486:         this.timeStructure[keys.headDepartureTime] = TrainrunsectionHelper.getSymmetricTime(
-  487            this.timeStructure[keys.headArrivalTime],
-
-  506        if (this.symmetryStructure[keys.tailSymmetry]) {
-  507:         this.timeStructure[keys.tailArrivalTime] = TrainrunsectionHelper.getSymmetricTime(
-  508            this.timeStructure[keys.tailDepartureTime],
-
-src/app/services/data/trainrunsection.service.ts:
-   86      const fromArrivalTime = MathUtils.round(
-   87:       TrainrunsectionHelper.getSymmetricTime(fromDepartureTime),
-   88        precision,
-
-   94      const toDepartureTime = MathUtils.round(
-   95:       TrainrunsectionHelper.getSymmetricTime(toArrivalTime),
-   96        precision,
-
-  207        const targetDepartureTime = MathUtils.round(
-  208:         TrainrunsectionHelper.getSymmetricTime(targetArrivalTime),
-  209          TrainrunSectionService.TIME_PRECISION,
-
-  472        newTailArrival = MathUtils.round(
-  473:         TrainrunsectionHelper.getSymmetricTime(newTailDeparture),
-  474          TrainrunSectionService.TIME_PRECISION,
-
-  480          const newHeadArrival = MathUtils.mod60(newTailDeparture + section.getTravelTime());
-  481:         newHeadDeparture = TrainrunsectionHelper.getSymmetricTime(newHeadArrival);
-  482        } else {
-
-  507          newHeadDeparture = MathUtils.round(
-  508:           TrainrunsectionHelper.getSymmetricTime(newHeadArrival),
-  509            TrainrunSectionService.TIME_PRECISION,
+  1020          halteZeit =
+  1021:           nextDeparture < oldArrival ? nextDeparture + 60 - oldArrival : nextDeparture - oldArrival;
+  1022        }
 
 src/app/services/util/trainrunsection.helper.ts:
-  35  
-  36:   static getSymmetricTime(time: number) {
-  37          return (116 - time) % 60;
+  36   static getSymmetricTime(time: number) {
+    return (116 - time) % 60;
+  }
 
+
+src/app/streckengrafik/model/util/timeFormatter.ts:
+  5        time = Math.abs(time) % (24 * 60);
+  6:       time = 24 * 60 - time;
+  7      }
+
+src/app/streckengrafik/services/time-slider.service.ts:
+  12    private initYZoom = 10.4;
+  13:   private initYMove = (8 * 60 - 2) * this.initYZoom;
+  14    private yMove = this.initYMove;
