@@ -33,9 +33,10 @@ export class TrainrunsectionHelper {
     return Math.max(TrainrunsectionHelper.getMinimumTravelTime(precision), travelTime);
   }
 
-  static getSymmetricTime(time: number) {
-    return time === 0 ? 0 : 60 - time;
-  }
+static getSymmetricTime(time: number) {
+  return (116 - time) % 60;
+}
+
 
   static getDefaultTimeStructure(
     timeStructure: LeftAndRightTimeStructure,
