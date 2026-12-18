@@ -776,7 +776,7 @@ export class TrainrunSectionsView {
         if (data !== undefined) {
           return data;
         }
-        const val = TrainrunSectionsView.formatTime(
+                const val = TrainrunSectionsView.formatTime(
           TrainrunSectionsView.getTime(trainrunSection, textElement),
           editorView.getTimeDisplayPrecision(),
         );
@@ -784,8 +784,14 @@ export class TrainrunSectionsView {
           return "";
         }
         return val < 10 ? "0" + val : "" + val;
-      }
 
+      }
+      case TrainrunSectionText.TrainrunSectionTravelTime:
+      case TrainrunSectionText.TrainrunSectionBackwardTravelTime: {
+        const data = TrainrunSectionsView.getFormattedDisplayText(trainrunSection, textElement);
+        if (data !== undefined) {
+          return data;
+        }
         return TrainrunSectionsView.extractTravelTime(
           trainrunSection,
           editorView,
