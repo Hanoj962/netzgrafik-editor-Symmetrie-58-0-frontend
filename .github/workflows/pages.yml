@@ -21,10 +21,9 @@ jobs:
         with:
           node-version: 24
       - run: npm install
-      - run: npx ng build --configuration production --base-href /netzgrafik-editor-frontend/
+      - run: npx ng build --configuration standalone --base-href /netzgrafik-editor-Symmetrie-58-0-frontend/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/netzgrafik-editor-frontend
+          path: dist/netzgrafik-editor-frontend/browser
       - id: deployment
         uses: actions/deploy-pages@v4
-
