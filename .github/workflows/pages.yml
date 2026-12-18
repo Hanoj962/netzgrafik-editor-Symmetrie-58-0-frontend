@@ -24,6 +24,6 @@ jobs:
       - run: npx ng build --configuration standalone --base-href /netzgrafik-editor-Symmetrie-58-0-frontend/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/netzgrafik-editor-frontend/browser
+          path: dist/netzgrafik-editor-Symmetrie-58,0-frontend/browser
       - id: deployment
         uses: actions/deploy-pages@v4
