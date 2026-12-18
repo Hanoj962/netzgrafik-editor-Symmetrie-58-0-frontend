@@ -1,0 +1,62 @@
+# Query: leftHand
+# Excluding: *.json, *.spec.ts
+# ContextLines: 1
+
+15 Ergebnisse - 6-Dateien
+
+documentation/technical/DATA_MODEL_JSON.md:
+  431    "analyticsSettings": {},
+  432:   "trafficSide": "leftHand" || "rightHand"
+  433  }
+
+src/app/data-structures/business.data.structures.ts:
+  380   */
+  381: export type TrafficSide = "leftHand" | "rightHand";
+
+src/app/perlenkette/perlenkette-section/perlenkette-section.component.ts:
+   40  const timeCoordinates = {
+   41:   leftHand: {
+   42      leftDepartureTime: {x: 149, y: 32},
+
+   60  type KeyOfTimeCoordinates = keyof (
+   61:   | typeof timeCoordinates.leftHand
+   62    | typeof timeCoordinates.rightHand
+
+  465        if (this.trainrunSection.isSymmetric()) {
+  466:         const {x, y} = timeCoordinates.leftHand.travelTime;
+  467          return `translate(${x}, ${y})`;
+
+  783    getTextAnchorForTimeElement(element: KeyOfTimeCoordinates): "anchor_start" | "anchor_end" {
+  784:     const isLeftHandTraffic = this.trafficSide === "leftHand";
+  785  
+  786      if (element === "leftDepartureTime" || element === "rightArrivalTime") {
+  787:       return isLeftHandTraffic ? "anchor_start" : "anchor_end";
+  788      }
+  789:     return isLeftHandTraffic ? "anchor_end" : "anchor_start";
+  790    }
+
+src/app/services/data/data.service.ts:
+  288    getTrafficSide(): TrafficSide {
+  289:     return this.netzgrafikDtoStore.netzgrafikDto.metadata.trafficSide || "rightHand";
+  290    }
+
+  292    setTrafficSide(trafficSideType: TrafficSide) {
+  293:     this.netzgrafikDtoStore.netzgrafikDto.metadata.trafficSide = trafficSideType || "rightHand";
+  294      SimpleTrainrunSectionRouter.setTrafficSideType(trafficSideType);
+
+src/app/services/util/trainrunsection.routing.ts:
+   26  export class SimpleTrainrunSectionRouter {
+   27:   private static trafficSideType: TrafficSide = "rightHand";
+   28  
+   29    static setTrafficSideType(trafficSideType: TrafficSide | undefined) {
+   30:     SimpleTrainrunSectionRouter.trafficSideType = trafficSideType || "rightHand";
+   31    }
+
+  319  
+  320:     const invertTrafficSide = SimpleTrainrunSectionRouter.trafficSideType === "leftHand" ? 1 : -1;
+  321      const isVertical = verticalOverride ?? SimpleTrainrunSectionRouter.isLineVertical(sourcePort);
+
+src/app/view/editor-properties-view-component/editor-properties-view.component.ts:
+  96        title: $localize`:@@app.view.editor-properties-view-component.leftTrafficSideTooltip:Trains are operated according to left-hand running conventions.`,
+  97:       trafficSide: "leftHand" as const,
+  98      },
