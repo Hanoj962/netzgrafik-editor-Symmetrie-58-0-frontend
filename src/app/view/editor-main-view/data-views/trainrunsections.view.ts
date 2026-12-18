@@ -768,7 +768,7 @@ export class TrainrunSectionsView {
     editorView: EditorView,
   ) {
     switch (textElement) {
-      case TrainrunSectionText.SourceDeparture:
+           case TrainrunSectionText.SourceDeparture:
       case TrainrunSectionText.SourceArrival:
       case TrainrunSectionText.TargetDeparture:
       case TrainrunSectionText.TargetArrival: {
@@ -776,6 +776,13 @@ export class TrainrunSectionsView {
         if (data !== undefined) {
           return data;
         }
+        const val = TrainrunSectionsView.formatTime(
+          TrainrunSectionsView.getTime(trainrunSection, textElement),
+          editorView.getTimeDisplayPrecision(),
+        );
+        return val < 10 ? "0" + val : "" + val;
+      }
+
         return TrainrunSectionsView.formatTime(
           TrainrunSectionsView.getTime(trainrunSection, textElement),
           editorView.getTimeDisplayPrecision(),

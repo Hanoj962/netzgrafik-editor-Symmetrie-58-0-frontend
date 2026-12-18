@@ -1,0 +1,96 @@
+# Query:  case TrainrunSectionText.SourceDeparture:
+# Excluding: *.json, *.spec.ts
+# ContextLines: 1
+
+22 Ergebnisse - 3-Dateien
+
+src/app/services/util/trainrunsection.helper.ts:
+  178      switch (trainrunSectionSelectedText) {
+  179:       case TrainrunSectionText.SourceDeparture:
+  180          return sourceNodeid === nextStopLeftNode.getId()
+
+src/app/streckengrafik/services/train-data-service.ts:
+   79      switch (textElement) {
+   80:       case TrainrunSectionText.SourceDeparture:
+   81          return trainrunSection.getSourceDepartureFormattedDisplayHtmlStyle();
+
+  106      switch (textElement) {
+  107:       case TrainrunSectionText.SourceDeparture:
+  108          return trainrunSection.getSourceDepartureFormattedDisplayText(offset);
+
+  129      switch (textElement) {
+  130:       case TrainrunSectionText.SourceDeparture:
+  131          return trainrunSection.getSourceDepartureFormatterColorRef();
+
+  152      switch (textElement) {
+  153:       case TrainrunSectionText.SourceDeparture:
+  154          return trainrunSection.getSourceDepartureFormattedDisplayTextWidth();
+
+src/app/view/editor-main-view/data-views/trainrunsections.view.ts:
+   167      switch (textElement) {
+   168:       case TrainrunSectionText.SourceDeparture:
+   169          return trainrunSection.hasSourceDepartureWarning();
+
+   193      switch (textElement) {
+   194:       case TrainrunSectionText.SourceDeparture:
+   195          return trainrunSection.getSourceDepartureWarning();
+
+   213      switch (textElement) {
+   214:       case TrainrunSectionText.SourceDeparture:
+   215          return trainrunSection.getSourceDeparture();
+
+   235      switch (textElement) {
+   236:       case TrainrunSectionText.SourceDeparture:
+   237          return trainrunSection.getSourceDepartureFormattedDisplayText();
+
+   257      switch (textElement) {
+   258:       case TrainrunSectionText.SourceDeparture:
+   259          return trainrunSection.getSourceDepartureFormattedDisplayTextWidth();
+
+   321      switch (textElement) {
+   322:       case TrainrunSectionText.SourceDeparture:
+   323        case TrainrunSectionText.SourceArrival:
+
+   338      switch (textElement) {
+   339:       case TrainrunSectionText.SourceDeparture:
+   340        case TrainrunSectionText.SourceArrival:
+
+   350      switch (textElement) {
+   351:       case TrainrunSectionText.SourceDeparture:
+   352        case TrainrunSectionText.SourceArrival:
+
+   370      switch (textElement) {
+   371:       case TrainrunSectionText.SourceDeparture:
+   372        case TrainrunSectionText.SourceArrival:
+
+   415      switch (textElement) {
+   416:       case TrainrunSectionText.SourceDeparture:
+   417          return (
+
+   770      switch (textElement) {
+   771:       case TrainrunSectionText.SourceDeparture:
+   772        case TrainrunSectionText.SourceArrival:
+
+   808      switch (textElement) {
+   809:       case TrainrunSectionText.SourceDeparture:
+   810        case TrainrunSectionText.SourceArrival:
+
+   832      switch (textElement) {
+   833:       case TrainrunSectionText.SourceDeparture:
+   834          return trainrunSection.getSourceDepartureFormattedDisplayHtmlStyle();
+
+   876      switch (textElement) {
+   877:       case TrainrunSectionText.SourceDeparture:
+   878          return trainrunSection.getSourceDepartureFormatterColorRef();
+
+   906      switch (textElement) {
+   907:       case TrainrunSectionText.SourceDeparture:
+   908        case TrainrunSectionText.SourceArrival:
+
+  2161      switch (textElement) {
+  2162:       case TrainrunSectionText.SourceDeparture:
+  2163          node = trainrunSection.getSourceNode();
+
+  2181      switch (textElement) {
+  2182:       case TrainrunSectionText.SourceDeparture:
+  2183        case TrainrunSectionText.SourceArrival:
