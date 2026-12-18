@@ -22,8 +22,11 @@ jobs:
           node-version: 24
       - run: npm install
       - run: npx ng build --configuration standalone --base-href /netzgrafik-editor-Symmetrie-58-0-frontend/
+      - run: |
+          TARGET=$(dirname $(find dist -name index.html | head -n 1))
+          echo "DEPLOY_DIR=$TARGET" >> $GITHUB_ENV
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/netzgrafik-editor-frontend
+          path: ${{ env.DEPLOY_DIR }}
       - id: deployment
         uses: actions/deploy-pages@v4
