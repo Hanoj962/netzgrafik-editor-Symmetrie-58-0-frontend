@@ -471,7 +471,7 @@
       }
     ],
     "orderingAlgorithm": 0,
-    "trafficSide": "leftHand"
+    "trafficSide": "rightHand"
   },
   "freeFloatingTexts": [],
   "labels": [],
