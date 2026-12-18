@@ -1,0 +1,11 @@
+# Query: const targetSymmetricCheck
+# Excluding: *.json, *.spec.ts
+# ContextLines: 1
+
+1 Ergebnis - 1 Datei
+
+src/app/services/util/trainrunsection.validator.ts:
+  68      );
+  69:         const targetSymmetricCheck = Math.abs((targetSum + 4) % 60) < 1 / 60;
+
+  70      if (trainrunSection.getTargetSymmetry() && !targetSymmetricCheck) {
